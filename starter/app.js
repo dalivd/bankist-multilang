@@ -4,6 +4,82 @@
 /////////////////////////////////////////////////
 // BANKIST APP
 
+// Multi-language support
+let currentLanguage = 'en';
+const translations = {
+  en: {
+    welcome: 'Log in to get started',
+    currentBalance: 'Current balance',
+    asOf: 'As of',
+    in: 'In',
+    out: 'Out',
+    interest: 'Interest',
+    sort: 'SORT',
+    transferMoney: 'Transfer money',
+    requestLoan: 'Request loan',
+    closeAccount: 'Close account',
+    transferTo: 'Transfer to',
+    amount: 'Amount',
+    confirmUser: 'Confirm user',
+    confirmPIN: 'Confirm PIN',
+    login: 'Login',
+    user: 'user',
+    pin: 'PIN',
+    logoutTimer: 'You will be logged out in'
+  },
+  zh: {
+    welcome: '登录以开始使用',
+    currentBalance: '当前余额',
+    asOf: '截至',
+    in: '收入',
+    out: '支出',
+    interest: '利息',
+    sort: '排序',
+    transferMoney: '转账',
+    requestLoan: '申请贷款',
+    closeAccount: '关闭账户',
+    transferTo: '转账给',
+    amount: '金额',
+    confirmUser: '确认用户',
+    confirmPIN: '确认PIN码',
+    login: '登录',
+    user: '用户',
+    pin: 'PIN码',
+    logoutTimer: '您将在'
+  }
+};
+
+// Function to update text based on language
+function updateLanguage(lang) {
+  currentLanguage = lang;
+  document.querySelectorAll('[data-i18n]').forEach(element => {
+    const key = element.getAttribute('data-i18n');
+    if (translations[lang] && translations[lang][key]) {
+      element.textContent = translations[lang][key];
+    }
+  });
+  
+  // Update language button text
+  const langBtn = document.querySelector('.lang-btn');
+  if (langBtn) {
+    langBtn.textContent = lang === 'en' ? '中文' : 'English';
+  }
+}
+
+// Initialize language
+updateLanguage(currentLanguage);
+
+// Add language switch event listener
+document.addEventListener('DOMContentLoaded', function() {
+  const langBtn = document.querySelector('.lang-btn');
+  if (langBtn) {
+    langBtn.addEventListener('click', function() {
+      const newLang = currentLanguage === 'en' ? 'zh' : 'en';
+      updateLanguage(newLang);
+    });
+  }
+});
+
 /////////////////////////////////////////////////
 // Data
 
